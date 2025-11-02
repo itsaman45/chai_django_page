@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ chai.name }} | Chai Haven{% endblock %}
+
+{% block content %}
+<section class="bg-amber-50 py-10 px-6">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-md overflow-hidden border border-amber-100">
+    <!-- Image Section -->
+    <div class="relative">
+      <img 
+        src="{{ chai.image.url }}" 
+        alt="{{ chai.name }}" 
+        class="w-full h-96 object-cover transform hover:scale-105 transition duration-700"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+      <h1 class="absolute bottom-4 left-6 text-4xl font-bold text-white drop-shadow-lg">
+        {{ chai.name }}
+      </h1>
+    </div>
+
+    <!-- Content Section -->
+    <div class="p-8 text-gray-800">
+      <h2 class="text-3xl font-semibold text-amber-800 mb-4">{{ chai.name }}</h2>
+      <p class="text-gray-700 leading-relaxed mb-6">
+        {{ chai.description|default:"A soothing cup of chai made with the perfect blend of tea, milk, and spices." }}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 mb-6">
+        <span class="inline-block bg-amber-100 text-amber-800 text-sm font-semibold px-4 py-2 rounded-full shadow-sm">
+          Type: {{ chai.chai_type }}
+        </span>
+        <span class="inline-block bg-green-100 text-green-700 text-sm font-semibold px-4 py-2 rounded-full shadow-sm">
+          ID: {{ chai.id }}
+        </span>
+      </div>
+
+      <a 
+        href="{% url 'all_chai' %}" 
+        class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 px-6 rounded-full transition duration-300"
+      >
+        ← Back to All Chais
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-amber-800 text-white text-center py-6 mt-10">
+  <p>&copy; {{ current_year }} Chai Haven. Made with ❤️ and tradition.</p>
+</footer>
+{% endblock %}

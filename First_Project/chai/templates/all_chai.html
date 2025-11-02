@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}Chai Collection{% endblock %}
+
+{% block content %}
+<section class="text-center py-10 bg-amber-50">
+  <h1 class="text-4xl font-bold text-amber-800 mb-4">Our Chai Collection</h1>
+  <p class="text-gray-600 max-w-2xl mx-auto">
+    Experience the warmth of tradition — explore our handcrafted chai blends, each brewed with love, aroma, and flavor.
+  </p>
+</section>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 m-8">
+  {% for chai in chais %}
+  <div class="chai-item rounded-xl overflow-hidden bg-white shadow-md hover:shadow-xl transition duration-300 border border-amber-100">
+    <div class="overflow-hidden">
+      <img 
+        class="w-full h-64 object-cover transform hover:scale-105 transition duration-500"
+        src="{{ chai.image.url }}" 
+        alt="{{ chai.name }}"
+      >
+    </div>
+
+    <div class="p-5 text-center">
+      <h3 class="text-2xl font-semibold text-amber-800 mb-2">{{ chai.name }}</h3>
+
+      <a href="{% url 'chai_detail' chai.id %}">
+        <button class="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-6 rounded-full transition duration-300">
+           View
+        </button>
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<footer class="bg-amber-800 text-white text-center py-6 mt-10">
+  <p>&copy; {{ current_year }} Chai Haven. Brewed with ❤️ and authenticity.</p>
+</footer>
+{% endblock %}
+
